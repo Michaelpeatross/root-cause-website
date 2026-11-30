@@ -25,7 +25,7 @@
                 <h1 style="font-family:'Playfair Display',serif; color:var(--green-dark); margin:0; font-size:1.5rem;">{{ report.title }}</h1>
                 <span style="color:var(--text-muted);">{{ report.date }}</span>
                 {% if report.analysis_updated %}
-                <br><small style="color:var(--green);">Grok updated {{ report.analysis_updated }}</small>
+                <br><small style="color:var(--green);">Analysis updated {{ report.analysis_updated }}</small>
                 {% endif %}
             </div>
             {% if report.generated_report or report.original_generated_report %}

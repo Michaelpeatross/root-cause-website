@@ -12,12 +12,12 @@ def register_public_seo_routes(app):
     PAGE_SEO = {
         '/': (
             'At-Home Bioenergetic Hair & Saliva Scan – $99 Special | Root Cause Test',
-            'Order a $99 special (reg. $199) at-home bioenergetic hair and saliva wellness scan. Collect samples at home, '
+            'Order a $99 at-home bioenergetic hair and saliva wellness scan. Collect samples at home, '
             'mail them free with a stamp, and get a prioritized wellness report. Not a diagnosis.',
         ),
         '/buy': (
-            'Order the $99 special (reg. $199) At-Home Bioenergetic Scan | Root Cause Test',
-            'Order your $99 special (reg. $199) bioenergetic hair and saliva wellness scan online. Secure Stripe checkout. '
+            'Order the $99 At-Home Bioenergetic Scan | Root Cause Test',
+            'Order your $99 bioenergetic hair and saliva wellness scan online. Secure Stripe checkout. '
             'Mail samples free with a stamp, add a $15 prepaid kit, or overnight for speed.',
         ),
         '/how-it-works': (
@@ -32,7 +32,7 @@ def register_public_seo_routes(app):
         ),
         '/sample-report': (
             'Sample Bioenergetic Wellness Report | Root Cause Test',
-            'See a sample bioenergetic wellness report from a $99 special (reg. $199) hair and saliva scan: top 3 priorities, '
+            'See a sample bioenergetic wellness report from a $99 hair and saliva scan: top 3 priorities, '
             'Health Scores, and body-system cards. Placeholder data. Not a diagnosis.',
         ),
         '/blog': (
@@ -68,7 +68,7 @@ def register_public_seo_routes(app):
         '/health-app': (
             'Upload Health Records & Wearable Data | Root Cause Test',
             'Optional: upload Apple Health, Fitbit, or Garmin exports and lab PDFs you downloaded for extra '
-            'wellness context next to your $99 special (reg. $199) scan. We never ask for portal passwords.',
+            'wellness context next to your $99 scan. We never ask for portal passwords.',
         ),
         '/export-records': (
             'How to Export MyChart, Labcorp & Quest Records | Root Cause Test',
@@ -76,8 +76,8 @@ def register_public_seo_routes(app):
             'them for optional wellness context. We never ask for portal passwords.',
         ),
         '/contact': (
-            'Contact Root Cause Test | Questions About the $99 special (reg. $199) Scan',
-            'Questions about the $99 special (reg. $199) at-home hair and saliva wellness scan, shipping, or the Free Food '
+            'Contact Root Cause Test | Questions About the $99 Scan',
+            'Questions about the $99 at-home hair and saliva wellness scan, shipping, or the Free Food '
             'Scanner? Text or email Root Cause Test and get a quick answer.',
         ),
         '/privacy': (
@@ -87,18 +87,18 @@ def register_public_seo_routes(app):
         ),
         '/terms': (
             'Terms of Use | Root Cause Test',
-            'Terms of use for Root Cause Test, the $99 special (reg. $199) at-home bioenergetic hair and saliva wellness scan '
+            'Terms of use for Root Cause Test, the $99 at-home bioenergetic hair and saliva wellness scan '
             'and Free Food Scanner. Wellness information only, not medical care.',
         ),
         '/refunds': (
             'Refund Policy | Root Cause Test',
-            'Refund policy for the $99 special (reg. $199) Root Cause Test hair and saliva wellness scan: cancellations before '
+            'Refund policy for the $99 Root Cause Test hair and saliva wellness scan: cancellations before '
             'you mail samples, and what happens once processing starts.',
         ),
     }
 
     # Duplicate URLs that should consolidate to one canonical page.
-    CANONICAL_ALIASES = {'/food-scanner': '/scan-food'}
+    CANONICAL_ALIASES = {'/food-scanner': '/scan-food', '/health-app/tongue-scanner': '/tongue-scanner'}
 
     # Breadcrumb trail (name, path) for BreadcrumbList JSON-LD.
     BREADCRUMBS = {
@@ -221,7 +221,7 @@ def register_public_seo_routes(app):
         '/': '2026-10-26', '/buy': '2026-11-16', '/contact': '2026-10-26', '/how-it-works': '2026-10-26',
         '/sample-report': '2026-10-26', '/scan-food': '2026-10-26', '/blog': '2026-10-26',
         '/tongue-scanner': '2026-10-29', '/health-app': '2026-10-29', '/export-records': '2026-10-26',
-        '/foam': '2026-11-16', '/privacy': '2026-10-05', '/terms': '2026-10-26', '/refunds': '2026-10-26',
+        '/privacy': '2026-10-05', '/terms': '2026-10-26', '/refunds': '2026-10-26',
     }
 
     def sitemap():
@@ -243,7 +243,6 @@ def register_public_seo_routes(app):
             ('/tongue-scanner', 'weekly', '0.7'),
             ('/health-app', 'monthly', '0.5'),
             ('/export-records', 'monthly', '0.5'),
-            ('/foam', 'monthly', '0.6'),
             ('/privacy', 'yearly', '0.3'),
             ('/terms', 'yearly', '0.3'),
             ('/refunds', 'yearly', '0.3'),
@@ -265,12 +264,12 @@ def register_public_seo_routes(app):
     # /llms.txt (llmstxt.org): a plain-language summary AI assistants can quote accurately.
     LLMS_TXT = f"""# Root Cause Test
 
-> Root Cause Test (ROOTCAUSE LLC) sells an at-home bioenergetic hair and saliva wellness scan for $99 (special price, regularly $199). You collect a small hair and saliva sample at home, mail it in, and get a prioritized wellness report in your online client portal, usually 7 to 14 days after the samples arrive. It is wellness information only: not a medical diagnosis, not an allergy test, not a DNA test, and not a replacement for a licensed clinician.
+> Root Cause Test (ROOTCAUSE LLC) sells an at-home bioenergetic hair and saliva wellness scan for $99. You collect a small hair and saliva sample at home, mail it in, and get a prioritized wellness report in your online client portal, usually 7 to 14 days after the samples arrive. It is wellness information only: not a medical diagnosis, not an allergy test, not a DNA test, and not a replacement for a licensed clinician.
 
 Ordering: secure Stripe checkout on {SITE}/buy (cards, Apple Pay, Google Pay, Link). Mailing samples is free in a regular envelope with a postage stamp; an optional prepaid collection kit is $15; overnight shipping is the fastest option. After paying, you create a free account for collection instructions and your report. Questions: test@root-cause-test.com or the contact page.
 
 ## Product
-- [Order the scan ($99 special, reg. $199)]({SITE}/buy): one at-home hair and saliva wellness scan with a prioritized report, body-system themes, and supplement and lifestyle ideas. Optional $15 prepaid kit.
+- [Order the scan ($99)]({SITE}/buy): one at-home hair and saliva wellness scan with a prioritized report, body-system themes, and supplement and lifestyle ideas. Optional $15 prepaid kit.
 - [How it works]({SITE}/how-it-works): order, collect at home, mail, read your report 7 to 14 days after samples arrive.
 - [Sample report]({SITE}/sample-report): what the report looks like (placeholder data).
 - [Refund policy]({SITE}/refunds): cancellations before you mail samples, and what happens once processing starts.
@@ -295,13 +294,12 @@ Ordering: secure Stripe checkout on {SITE}/buy (cards, Apple Pay, Google Pay, Li
 ## Optional
 - [Full summary with FAQ]({SITE}/llms-full.txt)
 - [Sitemap]({SITE}/sitemap.xml)
-- [Spray foam insulation in Lafayette, LA (a separate local business hosted on this domain)]({SITE}/foam)
 """
 
     LLMS_FULL = LLMS_TXT.split("## Optional")[0].rstrip() + """
 
 ## Prices
-- Root Cause Bioenergetic Scan: $99 (special; regular price $199). Checkout: https://www.root-cause-test.com/buy
+- Root Cause Bioenergetic Scan: $99. Checkout: https://www.root-cause-test.com/buy
 - Optional prepaid collection kit: $15. Not required; mailing samples in a regular envelope with a stamp is free.
 
 ## FAQ
@@ -369,7 +367,7 @@ Ordering: secure Stripe checkout on {SITE}/buy (cards, Apple Pay, Google Pay, Li
             app.add_url_rule(_path, _ep, _view)
 
     def buy_page():
-        """Public $99 special (reg. $199) landing page with shipping copy. Checkout stays POST /create-checkout-session."""
+        """Public $99 landing page with shipping copy. Checkout stays POST /create-checkout-session."""
         return render_template('buy.html')
 
     app.view_functions['buy'] = buy_page
@@ -382,7 +380,7 @@ Ordering: secure Stripe checkout on {SITE}/buy (cards, Apple Pay, Google Pay, Li
         '<div class="footer-col"><p class="footer-heading">Product</p>'
         '<a href="/how-it-works">How it works</a>'
         '<a href="/sample-report">Sample report</a>'
-        '<a href="/buy">Order — <s>$199</s> $99</a></div>'
+        '<a href="/buy">Order — $99</a></div>'
         '<div class="footer-col"><p class="footer-heading">Tools</p>'
         '<a href="/scan-food">Food Scanner</a>'
         '<a href="/tongue-scanner">Tongue Scanner</a>'
@@ -439,7 +437,7 @@ Ordering: secure Stripe checkout on {SITE}/buy (cards, Apple Pay, Google Pay, Li
     )
 
     NOINDEX_PREFIXES = (
-        '/login', '/register', '/checkout/success', '/admin',
+        '/login', '/register', '/checkout/success', '/admin', '/account',
         '/dashboard', '/reports', '/documents', '/nutrition',
         '/instructions',
     )
@@ -553,10 +551,10 @@ Ordering: secure Stripe checkout on {SITE}/buy (cards, Apple Pay, Google Pay, Li
                     'name': 'Root Cause Bioenergetic Scan',
                     'description': 'At-home bioenergetic hair and saliva wellness scan with a prioritized wellness report '
                                    'and supplement ideas, usually 7-14 days after samples arrive. Not a medical diagnosis or allergy test.',
-                    'image': OG_IMG, 'url': SITE + '/buy',
+                    'image': SITE + '/static/img/root-cause-scan-kit.jpg', 'url': SITE + '/buy',
                     'brand': {'@type': 'Brand', 'name': 'Root Cause Test'},
                     'offers': [
-                        {'@type': 'Offer', 'name': 'Root Cause Bioenergetic Scan ($99 special, reg. $199)',
+                        {'@type': 'Offer', 'name': 'Root Cause Bioenergetic Scan ($99)',
                          'price': '99.00', 'priceCurrency': 'USD', 'availability': 'https://schema.org/InStock',
                          'url': SITE + '/buy', 'seller': {'@type': 'Organization', 'name': 'Root Cause Test'}},
                         {'@type': 'Offer', 'name': 'Optional prepaid collection kit',
@@ -585,7 +583,7 @@ Ordering: secure Stripe checkout on {SITE}/buy (cards, Apple Pay, Google Pay, Li
                     and 'rc-sticky-cta' not in html and '</body>' in html):
                 sticky = (
                     '<div class="rc-sticky-cta" role="region" aria-label="Order">'
-                    '<span><s>$199</s> <strong>$99</strong> at-home scan</span>'
+                    '<span><strong>$99</strong> at-home scan</span>'
                     '<a href="/buy" class="btn btn-primary">Order — $99</a></div>'
                     '<style>.rc-sticky-cta{display:none}@media(max-width:720px){'
                     '.rc-sticky-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:2147483000;'
@@ -599,6 +597,8 @@ Ordering: secure Stripe checkout on {SITE}/buy (cards, Apple Pay, Google Pay, Li
                 html = html.replace('<body>', '<body class="rc-form-page">', 1)
                 extra += '<style>.rc-form-page #grok-label,.rc-form-page #grok-bubble-label{display:none!important}</style>'
             if '</head>' in html:
+                # One robots directive per page: drop template robots metas, keep the computed one.
+                html = _re_seo.sub(r'<meta name="robots" content="[^"]*"\s*/?>', '', html, flags=_re_seo.I)
                 inject = extra
                 if 'rel="canonical"' in html:
                     import re as _re_can
@@ -607,10 +607,10 @@ Ordering: secure Stripe checkout on {SITE}/buy (cards, Apple Pay, Google Pay, Li
                     html = html.replace('</head>', inject + '</head>', 1)
             # Prefer clear product language site-wide
             html = html.replace('>Get Analysis</a>', '>Order</a>')
-            html = html.replace('Get Your Analysis — $199', 'Order your scan — <s>$199</s> $99 special')
+            html = html.replace('Get Your Analysis — $199', 'Order your scan — $99')
             html = html.replace('Get Your Analysis', 'Order your scan')
             html = html.replace('>Scan Food</a>', '>Food Scanner</a>')
-            html = html.replace('>Buy $199</a>', '>Order — <s>$199</s> $99</a>')
+            html = html.replace('>Buy $199</a>', '>Order — $99</a>')
             if 'href="/scan-food"' not in html:
                 NAV = (
                     '<a href="/how-it-works">How it works</a> '
@@ -676,6 +676,24 @@ Ordering: secure Stripe checkout on {SITE}/buy (cards, Apple Pay, Google Pay, Li
         'X-Frame-Options': 'SAMEORIGIN',
         'Referrer-Policy': 'strict-origin-when-cross-origin',
         'Permissions-Policy': 'camera=(self), microphone=(), geolocation=()',
+        # Report-only first so GA4, Clarity, the Cloudflare beacon, Stripe and the first-party
+        # tracker keep working; switch to an enforced Content-Security-Policy once the browser
+        # console shows no violations.
+        'Content-Security-Policy-Report-Only': (
+            "default-src 'self'; "
+            "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.clarity.ms "
+            "https://static.cloudflareinsights.com https://js.stripe.com; "
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+            "font-src 'self' data: https://fonts.gstatic.com; "
+            "img-src 'self' data: blob: https:; "
+            "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com "
+            "https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com https://cloudflareinsights.com "
+            "https://static.cloudflareinsights.com https://api.stripe.com https://world.openfoodfacts.org; "
+            "frame-src https://js.stripe.com https://checkout.stripe.com https://hooks.stripe.com; "
+            "worker-src 'self' blob:; "
+            "form-action 'self' https://checkout.stripe.com; "
+            "base-uri 'self'; object-src 'none'; frame-ancestors 'self'"
+        ),
     }
 
     @app.after_request

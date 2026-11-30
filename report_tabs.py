@@ -1,4 +1,4 @@
-"""In-page report tabs: Overview, Systems, Food, Supplements, Questions, Ask Grok."""
+"""In-page report tabs: Overview, Systems, Food, Supplements, Questions, Ask."""
 import re
 from html import escape
 
@@ -154,7 +154,7 @@ def _extract_priority_titles(html):
 def _section_ask(label, prompt):
     return (
         '<p class="rc-section-ask">'
-        '<button type="button" class="rc-ask-chip" data-ask="%s">Ask Grok about %s</button>'
+        '<button type="button" class="rc-ask-chip" data-ask="%s">Ask about %s</button>'
         '</p>' % (escape(prompt, quote=True), escape(label))
     )
 
@@ -213,12 +213,12 @@ def _ask_panel(html, has_food=False, has_supp=False):
     return (
         '<section class="rc-tab-panel" data-panel="ask" id="tab-ask" role="tabpanel">'
         '<div class="rc-ask-card">'
-        '<h2>Ask Grok about this report</h2>'
+        '<h2>Ask about this report</h2>'
         '<p>Type a question about <em>this</em> report, or tap a chip. Answers are educational only — not medical advice.</p>'
         '<div class="rc-ask-compose">'
-        '<input type="text" data-ask-input maxlength="240" '
+        '<input type="text" data-ask-input aria-label="Your question about this report" maxlength="240" '
         'placeholder="e.g. What should I know about my top priority?">'
-        '<button type="button" class="rc-ask-open" data-ask-submit>Ask Grok</button>'
+        '<button type="button" class="rc-ask-open" data-ask-submit>Ask</button>'
         '</div>'
         '<div class="rc-ask-chips">' + chip_html + '</div>'
         '<button type="button" class="rc-ask-open" data-ask="">Open chat</button>'
@@ -345,7 +345,7 @@ def apply_report_tabs(html):
         buttons.append(('supplements', 'Supplement ideas', 'Supplements'))
     buttons.extend([
         ('questions', 'Questions for your practitioner', 'Questions'),
-        ('ask', 'Ask Grok about this report', 'Ask Grok'),
+        ('ask', 'Ask about this report', 'Ask'),
     ])
     tablist = '<div class="rc-tablist" role="tablist" aria-label="Report sections">' + ''.join(
         '<button type="button" class="rc-tab%s" role="tab" data-tab="%s" '
@@ -399,7 +399,7 @@ def apply_report_tabs(html):
                 continue
             body = ''.join(buckets.get(key) or [])
             if not body.strip():
-                body = '<p>Nothing extra in this section. Use Overview or Ask Grok.</p>'
+                body = '<p>Nothing extra in this section. Use Overview or Ask.</p>'
             if key in section_prompts:
                 label, prompt = section_prompts[key]
                 body += _section_ask(label, prompt)

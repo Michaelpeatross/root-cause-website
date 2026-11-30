@@ -202,14 +202,14 @@ class HealthUploaderApp:
         tk.Checkbutton(options_frame, text=f"Smart trim to last {DEFAULT_TRIM_DAYS} days locally (recommended for large exports)", 
                        variable=self.trim_var).pack(anchor="w")
 
-        tk.Label(options_frame, text="Processes locally — keeps upload small & focuses on recent trends for Grok.", 
+        tk.Label(options_frame, text="Processes locally — keeps upload small & focuses on recent trends for your analysis.", 
                  fg="#555").pack(anchor="w")
 
         # Buttons
         btn_frame = tk.Frame(root)
         btn_frame.pack(pady=10)
 
-        self.upload_btn = tk.Button(btn_frame, text="Upload to Root Cause (Grok)", 
+        self.upload_btn = tk.Button(btn_frame, text="Upload to Root Cause", 
                                     command=self.start_upload, bg="#2e7d32", fg="white", padx=12, pady=6)
         self.upload_btn.pack(side="left", padx=6)
 
@@ -227,7 +227,7 @@ class HealthUploaderApp:
         self.log.pack(fill="both", expand=True)
 
         self.log.insert("end", "Welcome to the Root Cause Health Uploader!\n\n")
-        self.log.insert("end", "This tool helps you get your Apple Watch / Health data (the zip file) into your account so Grok can analyze it.\n\n")
+        self.log.insert("end", "This tool helps you get your Apple Watch / Health data (the zip file) into your account so it can be included in your analysis.\n\n")
         self.log.insert("end", "Click the 'How to export the zip from iPhone' button for step-by-step instructions.\n")
         self.log.insert("end", "Then select the file and Upload. Large files are trimmed locally automatically.\n\n")
 
@@ -379,7 +379,7 @@ Most wearables support CSV or JSON export. The app will process what it can loca
                 else:
                     self.log_msg("  Could not generate detailed local summary. Will still upload the raw file.")
 
-                self.log_msg("Preview complete. Use 'Upload' to send the (trimmed) data to Grok.")
+                self.log_msg("Preview complete. Use 'Upload' to send the (trimmed) data to your account.")
             except Exception as e:
                 self.log_msg(f"Local preview error: {e}")
                 messagebox.showerror("Preview Error", str(e))
@@ -489,7 +489,7 @@ Most wearables support CSV or JSON export. The app will process what it can loca
                                 self.log_msg("  Uploaded successfully!")
                             else:
                                 self.log_msg(f"  Upload issue: {r.text[:200]}")
-                    messagebox.showinfo("Success", f"Fetched and uploaded {len(downloaded_files)} blood test result(s) to your Root Cause account. Request analysis update in dashboard to let Grok review them.")
+                    messagebox.showinfo("Success", f"Fetched and uploaded {len(downloaded_files)} blood test result(s) to your Root Cause account. Request analysis update in dashboard to let us review them.")
                 else:
                     self.log_msg("No PDF results found. Check credentials, or the portal may require 2FA/manual step. Try manual download and upload the PDF here.")
 
@@ -593,8 +593,8 @@ Most wearables support CSV or JSON export. The app will process what it can loca
                         self.log_msg("SUCCESS!")
                         self.log_msg(result.get("message", ""))
                         self.log_msg("Next step: Log into https://www.root-cause-test.com/dashboard")
-                        self.log_msg("and click 'Request Updated Grok Analysis' so Grok includes the data.")
-                        messagebox.showinfo("Uploaded", "Data sent to Grok!\n\nCheck your dashboard and request an analysis update.")
+                        self.log_msg("and click 'Request Updated Analysis' so the data is included.")
+                        messagebox.showinfo("Uploaded", "Data sent to your account!\n\nCheck your dashboard and request an analysis update.")
                     else:
                         self.log_msg("Upload response: " + str(result))
                 else:
@@ -608,7 +608,7 @@ Most wearables support CSV or JSON export. The app will process what it can loca
                 self.log_msg(f"Error: {e}")
                 messagebox.showerror("Error", str(e))
             finally:
-                self.root.after(0, lambda: self.upload_btn.config(state="normal", text="Upload to Root Cause (Grok)"))
+                self.root.after(0, lambda: self.upload_btn.config(state="normal", text="Upload to Root Cause"))
 
         threading.Thread(target=worker, daemon=True).start()
 

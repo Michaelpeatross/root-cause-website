@@ -234,7 +234,7 @@ Respond ONLY with plain text paragraphs (no HTML, no markdown, no bullet lists u
         return content.strip(), 'grok'
 
     err = get_last_grok_error()
-    fallback = 'Grok is temporarily unavailable for general scan questions. Please try again shortly or reach out to your practitioner.'
+    fallback = 'Answers are temporarily unavailable for general scan questions. Please try again shortly or reach out to your practitioner.'
     if err:
         fallback += '\n\n' + str(err)
     return fallback, 'local'
@@ -279,7 +279,7 @@ Respond with plain text paragraphs only (no HTML, no markdown)."""
 
     err = get_last_grok_error()
     fallback = (
-        'Grok is temporarily unavailable. Your question was saved — '
+        'Answers are temporarily unavailable. Your question was saved — '
         'please try again in a few minutes or contact your practitioner.'
     )
     if err:

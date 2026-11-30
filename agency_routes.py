@@ -49,8 +49,8 @@ def _add_business_links(html):
 
 
 def register_agency_routes(app):
-    """Serve /agency, /apexforge, /business, /ai-transformation, plus the Foam Insulation
-    offer page at /foam and /spray-foam. Does not touch Stripe/scan checkout."""
+    """Serve /agency, /apexforge, /business, /ai-transformation, and return 410 Gone
+    for the removed /foam and /spray-foam pages. Does not touch Stripe/scan checkout."""
     from flask import Response, request
 
     def _load_html():
@@ -152,31 +152,26 @@ def register_agency_routes(app):
         resp.headers["Cache-Control"] = "public, max-age=86400"
         return resp
 
-    def _foam_page():
-        """Foam Insulation, LLC spray foam offer page (separate business; no Root Cause chrome)."""
-        path = os.path.join(app.root_path, "templates", "foam.html")
-        try:
-            with open(path, "r", encoding="utf-8") as fh:
-                html = fh.read()
-        except Exception as exc:
-            print(f"[Foam] foam.html unavailable: {exc}")
-            return Response(
-                "<!DOCTYPE html><html><body><h1>Foam Insulation, LLC</h1>"
-                "<p>Spray foam insulation in Lafayette &amp; Acadiana. "
-                'Call <a href="tel:+13373661464">(337) 366-1464</a> for a free quote.</p>'
-                "</body></html>",
-                status=503,
-                mimetype="text/html",
-            )
-        return Response(html, mimetype="text/html; charset=utf-8")
+    def _foam_gone():
+        """/foam and /spray-foam were removed from Root Cause (the foam business has its own site)."""
+        resp = Response(
+            "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">"
+            "<meta name=\"robots\" content=\"noindex\"><title>Page removed | Root Cause Test</title></head>"
+            "<body><h1>This page has been removed</h1>"
+            '<p><a href="/">Go to the Root Cause Test home page</a>.</p></body></html>',
+            status=410,
+            mimetype="text/html",
+        )
+        resp.headers["X-Robots-Tag"] = "noindex"
+        return resp
 
     routes = [
         ("/agency", "apexforge_agency", _agency_page),
         ("/apexforge", "apexforge_alias", _agency_page),
         ("/business", "apexforge_business", _business_page),
         ("/ai-transformation", "apexforge_ai_transformation", _ai_page),
-        ("/foam", "foam_insulation_offer", _foam_page),
-        ("/spray-foam", "foam_insulation_spray_foam_alias", _foam_page),
+        ("/foam", "foam_insulation_offer", _foam_gone),
+        ("/spray-foam", "foam_insulation_spray_foam_alias", _foam_gone),
         ("/k12-scholarships", "k12_scholarships_coming_soon", _k12_page),
         ("/k12-og.png", "k12_scholarships_og_image", _k12_og_image),
         ("/house-plans", "house_plans_offer", _house_plans_page),

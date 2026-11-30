@@ -72,6 +72,9 @@ def test_security_headers_and_favicon():
     assert r.headers.get('Referrer-Policy') == 'strict-origin-when-cross-origin'
     assert 'camera=(self)' in r.headers.get('Permissions-Policy', '')
     assert 'Content-Security-Policy' not in r.headers
+    csp = r.headers.get('Content-Security-Policy-Report-Only', '')
+    for host in ('googletagmanager.com', 'clarity.ms', 'cloudflareinsights.com', 'js.stripe.com'):
+        assert host in csp
     ico = c.get('/favicon.ico')
     assert ico.status_code == 200
     assert 'image' in (ico.headers.get('Content-Type') or '')

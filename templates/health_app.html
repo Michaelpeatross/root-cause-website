@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block title %}Optional Health Records Uploader | Root Cause Test{% endblock %}
-{% block meta_description %}Optional add-on: upload wearable exports, lab PDFs, visit summaries, imaging reports, or medication lists for educational wellness context next to your $99 special (reg. $199) hair and saliva scan. Not a diagnosis. Download files yourself — we never ask for portal passwords.{% endblock %}
+{% block meta_description %}Optional add-on: upload wearable exports, lab PDFs, visit summaries, imaging reports, or medication lists for educational wellness context next to your $99 hair and saliva scan. Not a diagnosis. Download files yourself — we never ask for portal passwords.{% endblock %}
 
 {% block extra_head %}
 <style>
@@ -19,12 +19,12 @@
 <div class="app-container">
   <nav class="ha-subnav" aria-label="Health App">
     <a href="/health-app" class="active" aria-current="page">Health records</a>
-    <a href="/health-app/tongue-scanner">Tongue Scanner</a>
+    <a href="/tongue-scanner">Tongue Scanner</a>
     <a href="/scan-food">Food Scanner</a>
   </nav>
   <div class="app-header">
     <h1>Optional health records</h1>
-    <p>Upload wearable exports and records you already downloaded for extra wellness context. <strong>Not required</strong> for the <s>$199</s> $99 special hair + saliva scan.</p>
+    <p>Upload wearable exports and records you already downloaded for extra wellness context. <strong>Not required</strong> for the $99 hair + saliva scan.</p>
   </div>
 
   <div class="card">
@@ -39,7 +39,7 @@
       <p style="margin:0;"><strong>New: Tongue Scanner</strong></p>
       <p style="margin:.3rem 0 0;">Snap a photo of your tongue for a free wellness read on color, coating, shape, and surface, with simple everyday ideas. Log in to compare scans over time.</p>
     </div>
-    <a href="/health-app/tongue-scanner" class="btn btn-primary btn-big">Open Tongue Scanner</a>
+    <a href="/tongue-scanner" class="btn btn-primary btn-big">Open Tongue Scanner</a>
   </div>
 
   {% if not session.get('user_id') %}

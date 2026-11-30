@@ -95,7 +95,7 @@ WIDGET = '''
     <label>Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
     <label>Phone<input name="phone" type="tel" required maxlength="20" autocomplete="tel"></label>
     <label>What do you need?<textarea name="note" maxlength="400" rows="2"></textarea></label>
-    <input name="company" tabindex="-1" autocomplete="off" class="rc-lead-hp" aria-hidden="true">
+    <input name="company" tabindex="-1" autocomplete="off" class="rc-lead-hp" aria-hidden="true" aria-label="Leave this field blank">
     <button type="submit">Send</button>
     <button type="button" id="rc-lead-close">Close</button>
     <p id="rc-lead-status"></p>

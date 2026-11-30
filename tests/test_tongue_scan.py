@@ -26,7 +26,9 @@ def _app(tmp_path, monkeypatch):
 def test_page_renders(tmp_path, monkeypatch):
     app, _ = _app(tmp_path, monkeypatch)
     c = app.test_client()
-    for path in ('/tongue-scanner', '/health-app/tongue-scanner'):
+    alias = c.get('/health-app/tongue-scanner')
+    assert alias.status_code == 301 and alias.headers['Location'].endswith('/tongue-scanner')
+    for path in ('/tongue-scanner',):
         r = c.get(path)
         assert r.status_code == 200
         html = r.get_data(as_text=True)

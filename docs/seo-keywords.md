@@ -5,13 +5,13 @@ Priorities are relative (P1 highest). No invented search-volume numbers.
 ## Positioning rules
 - Lead with **wellness scan**, not medical test.
 - Always clarify: not a diagnosis, not an allergy test, not DNA, not HTMA replacement.
-- Money KPI: $199 scan orders. Food Scanner is a free top-of-funnel tool.
+- Money KPI: $99 scan orders. Food Scanner is a free top-of-funnel tool.
 
 ## Primary (P1) — commercial / high intent
 | Keyword / phrase | Target page |
 |---|---|
 | at-home bioenergetic hair and saliva scan | `/` , `/buy` |
-| bioenergetic hair saliva wellness scan $199 | `/buy` |
+| bioenergetic hair saliva wellness scan $99 | `/buy` |
 | order at-home bioenergetic scan | `/buy` |
 | how at-home hair saliva scan works | `/how-it-works` |
 | bioenergetic wellness report sample | `/sample-report` |
@@ -50,8 +50,8 @@ Priorities are relative (P1 highest). No invented search-volume numbers.
 ## Page → primary keyword (live titles)
 | Path | Primary focus |
 |---|---|
-| `/` | At-home bioenergetic hair & saliva scan – $199 |
-| `/buy` | Order the $199 at-home bioenergetic scan |
+| `/` | At-home bioenergetic hair & saliva scan – $99 |
+| `/buy` | Order the $99 at-home bioenergetic scan |
 | `/how-it-works` | How the at-home hair & saliva scan works |
 | `/scan-food` | Free Food Scanner (barcode, label, plate) |
 | `/sample-report` | Sample bioenergetic wellness report |

@@ -137,7 +137,7 @@ def _sanitize_html_for_pdf(html):
         count=1,
         flags=re.I,
     )
-    html = re.sub(r'<p>Nothing extra in this section\. Use Overview or Ask Grok\.</p>', '', html)
+    html = re.sub(r'<p>Nothing extra in this section\. Use Overview or Ask\.</p>', '', html)
     html = re.sub(r'\sstyle="[^"]*"', '', html, flags=re.I)
     html = re.sub(
         r'<details class="jargon"><summary class="jargon-term">(.*?)</summary>[\s\S]*?</details>',

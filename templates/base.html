@@ -11,18 +11,18 @@
     <meta name="apple-mobile-web-app-title" content="Root Cause">
 
     <!-- SEO -->
-    <meta name="description" content="Root Cause Test: at-home bioenergetic hair and saliva wellness scan ($99 special, $100 off $199). Free Food Scanner. Educational wellness information only — not a medical diagnosis.">
-    <meta name="keywords" content="root cause test, bioenergetic scan, health analysis, wearable data, blood tests, grok ai, apple health, lab results">
+    <meta name="description" content="Root Cause Test: at-home bioenergetic hair and saliva wellness scan ($99). Free Food Scanner. Educational wellness information only — not a medical diagnosis.">
+    <meta name="keywords" content="root cause test, bioenergetic scan, health analysis, wearable data, blood tests, apple health, lab results">
     <meta property="og:title" content="{% block og_title %}Root Cause Test{% endblock %}">
-    <meta property="og:description" content="At-home bioenergetic hair and saliva wellness scan with a prioritized report. $99 special (reg. $199). Mail samples free, or optional $15 prepaid kit.">
+    <meta property="og:description" content="At-home bioenergetic hair and saliva wellness scan with a prioritized report. $99. Mail samples free, or optional $15 prepaid kit.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ request.url }}">
-    <meta name="robots" content="index, follow">
-
     <title>{% block title %}Root Cause{% endblock %}</title>
 
-    {% if request.path in ['/login', '/register', '/admin'] %}
+    {% if request.path in ['/login', '/register', '/admin'] or request.path.startswith('/account') %}
     <meta name="robots" content="noindex, nofollow">
+    {% else %}
+    <meta name="robots" content="index, follow">
     {% endif %}
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="192x192" href="{{ url_for('static', filename='icons/icon-192.png') }}">
@@ -31,7 +31,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}?v=20261130">
     {% block extra_head %}{% endblock %}
     {# Env-driven analytics / verification tags. Rendered only when the env var is set. #}
     {% if rc_tags is defined and rc_tags %}
@@ -219,7 +219,7 @@
     </div>
     <div id="grok-messages"></div>
     <div id="grok-input-row">
-      <input id="grok-input" type="text" placeholder="e.g. What does high cortisol mean on my report?" autocomplete="off" />
+      <input id="grok-input" type="text" aria-label="Your question" placeholder="e.g. What does high cortisol mean on my report?" autocomplete="off" />
       <button id="grok-send" type="button">Ask</button>
     </div>
     <div id="grok-disclaimer">For educational use only. Not medical advice.</div>

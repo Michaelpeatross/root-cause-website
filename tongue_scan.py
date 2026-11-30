@@ -384,6 +384,11 @@ def register_tongue_scan_routes(app):
     def page():
         return render_template('tongue_scanner.html', logged_in=_logged_in(), disclaimer=DISCLAIMER)
 
+    def page_app_alias():
+        # One canonical URL for the scanner: /health-app/tongue-scanner duplicates /tongue-scanner.
+        from flask import redirect
+        return redirect('/tongue-scanner', code=301)
+
     def _read_image():
         data = request.get_json(silent=True) or {}
         b64 = data.get('image_b64') or ''
@@ -445,7 +450,7 @@ def register_tongue_scan_routes(app):
 
     routes = [
         ('/tongue-scanner', 'tongue_scanner_page', page, ['GET']),
-        ('/health-app/tongue-scanner', 'tongue_scanner_page_app', page, ['GET']),
+        ('/health-app/tongue-scanner', 'tongue_scanner_page_app', page_app_alias, ['GET']),
         ('/api/tongue-scan', 'api_tongue_scan', api_scan, ['POST']),
         ('/api/tongue-scan/history', 'api_tongue_scan_history', api_history, ['GET']),
         ('/api/tongue-scan/history/delete', 'api_tongue_scan_history_delete', api_history_delete, ['POST']),

@@ -12,7 +12,6 @@ STANDALONE_PAGES = [
     'agency.html',
     'ai_transformation.html',
     'business.html',
-    'foam.html',
     'house_plans.html',
     'k12_scholarships.html',
 ]

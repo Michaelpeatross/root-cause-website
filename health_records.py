@@ -275,7 +275,7 @@ def register_health_record_routes(app, db=None):
                     "success": True,
                     "message": (
                         f"Saved {len(created)} file(s) for wellness analysis. "
-                        "Open your dashboard and choose Request Updated Grok Analysis "
+                        "Open your dashboard and choose Request Updated Analysis "
                         "when you want them included with your scan."
                     ),
                     "files": created,
@@ -354,7 +354,7 @@ def register_health_record_routes(app, db=None):
                     "success": True,
                     "message": (
                         f"Uploaded {len(created)} file(s). "
-                        "Go to your dashboard and request an analysis update so Grok "
+                        "Go to your dashboard and request an analysis update so we "
                         "can incorporate the new data with your scan."
                     ),
                     "files": created,
@@ -388,7 +388,7 @@ def register_health_record_routes(app, db=None):
                     form_date=request.form.get("test_date") or "",
                 )
                 msg = f'Uploaded {len(created)} file(s) ({category_meta(category)["label"]}).'
-                msg += " Click Request Updated Grok Analysis when you want them included."
+                msg += " Click Request Updated Analysis when you want them included."
                 if partial:
                     msg += " Some files skipped: " + "; ".join(partial[:3])
                 flash(msg, "success")

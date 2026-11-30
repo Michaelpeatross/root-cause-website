@@ -106,7 +106,7 @@
       link.href = '#';
       link.className = 'grok-term';
       link.setAttribute('data-term', range.term);
-      link.setAttribute('title', 'Ask Grok to explain');
+      link.setAttribute('title', 'Ask to explain');
       link.textContent = text.slice(range.start, range.end);
       frag.appendChild(link);
       cursor = range.end;
@@ -152,7 +152,7 @@
       link.href = '#';
       link.className = 'grok-term grok-term-strong';
       link.setAttribute('data-term', text);
-      link.setAttribute('title', 'Ask Grok to explain');
+      link.setAttribute('title', 'Ask to explain');
       link.textContent = text;
       el.textContent = '';
       el.appendChild(link);
@@ -167,7 +167,7 @@
     // For controlled/loading strings we own (safe, already escaped where needed)
     panel.hidden = false;
     panel.innerHTML =
-      '<div class="grok-response-label">' + escapeHtml(label || 'Grok') + '</div>' +
+      '<div class="grok-response-label">' + escapeHtml(label || 'Answer') + '</div>' +
       '<div class="grok-response-body">' + html + '</div>';
     panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
@@ -188,7 +188,7 @@
     // Safe path: model/Grok content is *never* put through innerHTML
     panel.hidden = false;
     panel.innerHTML =
-      '<div class="grok-response-label">' + escapeHtml(label || 'Grok') + '</div>';
+      '<div class="grok-response-label">' + escapeHtml(label || 'Answer') + '</div>';
     var body = document.createElement('div');
     body.className = 'grok-response-body';
     renderSafeParagraphs(body, text);
@@ -244,16 +244,16 @@
         return;
       }
       setLoading(panel, true);
-      showAnswer(panel, '<p class="grok-loading">Thinking…</p>', 'Grok');
+      showAnswer(panel, '<p class="grok-loading">Thinking…</p>', 'Answer');
       postGrok({ question: question })
         .then(function (data) {
-          showAnswerFromText(panel, data.answer || data.answer_text || 'No response.', 'Grok');
+          showAnswerFromText(panel, data.answer || data.answer_text || 'No response.', 'Answer');
         })
         .catch(function (err) {
           showAnswer(
             panel,
-            '<p>' + escapeHtml(err.message || 'Could not reach Grok.') + '</p>',
-            'Grok'
+            '<p>' + escapeHtml(err.message || 'Could not get an answer right now.') + '</p>',
+            'Answer'
           );
         })
         .finally(function () {
@@ -274,7 +274,7 @@
       }
       input.value = 'What does "' + term + '" mean in my analysis?';
       setLoading(panel, true);
-      showAnswer(panel, '<p class="grok-loading">Explaining <strong>' + escapeHtml(term) + '</strong>…</p>', 'Grok');
+      showAnswer(panel, '<p class="grok-loading">Explaining <strong>' + escapeHtml(term) + '</strong>…</p>', 'Answer');
       postGrok({ term: term })
         .then(function (data) {
           showAnswerFromText(panel, data.answer || data.answer_text || 'No response.', 'About: ' + term);
@@ -282,7 +282,7 @@
         .catch(function (err) {
           showAnswer(
             panel,
-            '<p>' + escapeHtml(err.message || 'Could not reach Grok.') + '</p>',
+            '<p>' + escapeHtml(err.message || 'Could not get an answer right now.') + '</p>',
             'About: ' + term
           );
         })

@@ -215,7 +215,7 @@
       status.textContent = okCount
         ? "Saved " +
           okCount +
-          " file(s) for wellness analysis. Open your dashboard and choose Request Updated Grok Analysis when you want them included with your scan."
+          " file(s) for wellness analysis. Open your dashboard and choose Request Updated Analysis when you want them included with your scan."
         : "No files uploaded. Fix the errors in the list and try again.";
     }
     if (btn) btn.disabled = false;

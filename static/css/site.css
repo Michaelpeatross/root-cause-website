@@ -1404,3 +1404,9 @@ a.grok-term:focus {
 @media (max-width: 420px) {
   .footer-cols { grid-template-columns: 1fr; }
 }
+
+/* Accessibility (Nov 30 audit): darker link green for 4.5:1 contrast, and underline links inside text so they are not color-only. */
+main a:not(.btn):not(.nav-cta) { color: #136b5d; }
+main p a:not(.btn), main li a:not(.btn), main td a:not(.btn), .card li a:not(.btn) { text-decoration: underline; text-underline-offset: 2px; }
+.home-cta a.btn:not(.btn-primary) { color: #136b5d; border-color: #136b5d; }
+.site-footer .fine a, .site-footer p a { text-decoration: underline; text-underline-offset: 2px; color: #ffffff; }
